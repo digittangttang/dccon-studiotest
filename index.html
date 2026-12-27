@@ -4288,12 +4288,12 @@ const css=el('style');css.textContent=`
 #status121{position:fixed;z-index:9500;color:#fff;border:1px solid #72839b;border-radius:8px;box-shadow:0 3px 12px #0004;min-width:0;min-height:0;max-width:100vw;max-height:100vh;overflow:hidden;resize:both;font-size:12px;display:flex;flex-direction:column;box-sizing:border-box}
 #status121[hidden],#status121 [hidden]{display:none!important}
 #status121 button{font-size:11px;min-height:0;padding:2px 6px;color:#fff;background:#354962;border:1px solid #64748b;border-radius:4px;line-height:16px;white-space:nowrap}
-#status121 header{position:static;flex:0 0 auto;display:flex;gap:4px;align-items:center;padding:2px 5px;background:transparent;cursor:move;touch-action:none;height:26px;min-height:0;box-sizing:border-box}
+#status121 header{position:static;flex:0 0 auto;display:flex;gap:4px;align-items:center;padding:2px 5px;background:transparent;cursor:move;touch-action:none;height:auto;min-height:26px;box-sizing:border-box}
 #status121 header strong{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 #status121 nav{display:flex;flex:0 0 auto;flex-wrap:wrap;gap:3px;padding:4px;border-top:1px solid #ffffff24;border-bottom:1px solid #ffffff24}
 #status121 nav button[aria-pressed=true]{background:#657d9f;border-color:#b8cce7}
 #status121 pre{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;white-space:pre-wrap;overflow-wrap:anywhere;color:#fff;font-size:12px;margin:0;padding:8px;scrollbar-color:#52658a transparent}
-#status121.fold121{overflow:hidden;resize:none!important;height:28px!important}
+#status121.fold121{overflow:hidden;resize:none!important;height:auto!important;max-height:none}
 #status121 input[type=range]{width:74px;min-width:0;align-self:center}
 #status121 .monitorHint121{font-size:11px;opacity:.86;align-self:center}
 `;document.head.append(css);
@@ -4338,8 +4338,8 @@ function update(){if(!cfg.open||cfg.fold||document.hidden)return;let lines=[];
 function stop(){clearInterval(timer);timer=0;cancelAnimationFrame(raf);raf=0;fps=null;fpsAt=null}
 function paint(){stop();panel.hidden=!cfg.open;
  if(!cfg.open){if(!cfg.collect)clearMetrics();return}
- const w=Math.max(1,Math.min(Math.max(240,Number(cfg.w)||340),innerWidth)),h=cfg.fold?28:Math.max(1,Math.min(Math.max(130,Number(cfg.h)||430),innerHeight));
- drawnW=w;drawnH=h;panel.style.cssText='width:'+w+'px;height:'+h+'px;background:'+background()+';resize:'+(cfg.fold||cfg.pin?'none':'both');
+ const w=Math.max(1,Math.min(Math.max(240,Number(cfg.w)||340),innerWidth)),h=cfg.fold?null:Math.max(1,Math.min(Math.max(130,Number(cfg.h)||430),innerHeight));
+ drawnW=w;drawnH=h;panel.style.cssText='width:'+w+'px;height:'+(cfg.fold?'auto':h+'px')+';background:'+background()+';resize:'+(cfg.fold||cfg.pin?'none':'both');
  panel.classList.toggle('fold121',cfg.fold);nav.hidden=body.hidden=cfg.fold;pinBtn.textContent=cfg.pin?'해제':'고정';foldBtn.textContent=cfg.fold?'＋':'−';title.textContent='시스템 모니터'+(cfg.collect?'':' · 수집 OFF');for(let [t,b] of tabBtns)b.setAttribute('aria-pressed',String(cfg.tab===t));traceBtn.disabled=!cfg.collect;traceBtn.setAttribute('aria-pressed',String(cfg.collect&&cfg.trace));stateHint.textContent=cfg.collect?'수집 ON':'수집 OFF';clampPanel();
  if(cfg.fold||document.hidden){if(!cfg.collect)clearMetrics();return}update();timer=setInterval(update,2000);
  if(cfg.tab==='성능'){let t=performance.now(),n=0;function frame(now){n++;if(now-t>=1000){fps=Math.round(n*1000/(now-t));fpsAt=new Date().toISOString();n=0;t=now}raf=requestAnimationFrame(frame)}raf=requestAnimationFrame(frame)}
